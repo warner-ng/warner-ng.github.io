@@ -84,6 +84,24 @@ From here on, I will devote myself to creating a world with human-friendly robot
 </div>
 </div>
 
+---
+
+## Projects
+
+<div class="publication-card" style="border: 1px solid var(--border-muted); border-radius: 10px; padding: 16px; margin-bottom: 30px;">
+<div class="publication-row" style="display: flex; gap: 25px; align-items: flex-start; flex-wrap: wrap;">
+  <div class="publication-media" style="flex-shrink: 0; width: 250px; max-width: 100%; aspect-ratio: 450 / 257; overflow: hidden;">
+    <img src="images/pr60.gif?v=20261126" alt="PR60 quadruped walking to a target and reaching it with its arm in MuJoCo sim2sim" style="width: 100%; height: 100%; object-fit: cover; border-radius: 6px; display: block; border: 2px solid var(--border-muted); box-sizing: border-box;"/>
+  </div>
+  <div class="publication-copy" style="flex: 1; min-width: 200px; max-width: 100%;">
+    <p style="margin: 0 0 8px 0; font-size: 16.67px;"><a href="#" style="text-decoration: none; font-weight: 700;">PR60: A Low-Cost Quadruped Loco-Manipulator with 3D-Printed Actuators</a></p>
+    <p style="margin: 5px 0; font-size: 14.67px;"><strong>Binghuan Wu</strong></p>
+    <p style="font-style: italic; margin: 5px 0; font-size: 14.67px;"><strong>Undergraduate thesis, Tongji University, in progress</strong></p>
+    <p style="font-style: italic; margin: 8px 0 0 0; font-size: 13px; color: var(--text-muted);">&quot;A ~$610 legged manipulator with 3D-printed gearboxes and home-made motor drivers that walks to a target and reaches for it!&quot;</p>
+  </div>
+</div>
+</div>
+
 <div id="paper-modal-overlay" style="position: fixed; inset: 0; background: rgba(0, 0, 0, 0.35); display: none; z-index: 1200;"></div>
 
 <div id="paper-modal" style="position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); width: min(760px, calc(100vw - 32px)); max-height: min(80vh, 920px); background: var(--panel-bg); border-radius: 12px; border: 1px solid var(--border-muted); box-shadow: 0 18px 55px rgba(0, 0, 0, 0.28); display: none; z-index: 1201; overflow: hidden;">

@@ -6,6 +6,7 @@
    <meta http-equiv="Content-Security-Policy" content="media-src 'none'; frame-src 'none';">
    <meta http-equiv="X-UA-Compatible" content="IE=edge">
    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, minimum-scale=1, user-scalable=no, viewport-fit=cover">
+   <script src="{{ "/assets/js/theme.js" | relative_url }}"></script>
    <link rel="preload" href="{{ '/assets/fonts/lato/lato-400.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
    <link rel="preload" href="{{ '/assets/fonts/lato/lato-700.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
    <link rel="stylesheet" href="{{ '/assets/css/fonts.css' | relative_url }}">
@@ -45,7 +46,7 @@
    </script>
    <style>
       :root {
-         color-scheme: light dark;
+         color-scheme: light;
          --page-bg: #ffffff;
          --panel-bg: #ffffff;
          --panel-bg-soft: #f7f9fc;
@@ -65,8 +66,30 @@
          --nav-bg: var(--accent-blue);
          --nav-bg-hover: var(--accent-blue-hover);
       }
+      :root[data-theme="dark"] {
+         color-scheme: dark;
+         --page-bg: #272a30;
+         --panel-bg: #30343b;
+         --panel-bg-soft: #373c44;
+         --text-main: #d7dbe0;
+         --text-strong: #edf1f5;
+         --text-muted: #b7bdc5;
+         --text-soft: #9ea6b0;
+         --border-muted: #4a515c;
+         --separator-muted: #4b515a;
+         --toc-hover-bg: #373c44;
+         --toc-active-bg: rgba(91, 155, 213, 0.14);
+         --scrollbar-track: #30343b;
+         --scrollbar-thumb: #4a515c;
+         --scrollbar-thumb-hover: #9ea6b0;
+         --accent-blue: #2f7ac0;
+         --accent-blue-hover: #245f98;
+         --nav-bg: var(--accent-blue);
+         --nav-bg-hover: var(--accent-blue-hover);
+      }
       @media (prefers-color-scheme: dark) {
-         :root {
+         :root:not([data-theme]) {
+            color-scheme: dark;
             --page-bg: #272a30;
             --panel-bg: #30343b;
             --panel-bg-soft: #373c44;
@@ -178,6 +201,35 @@
       }
       .nav-bar a:hover {
          background-color: var(--nav-bg-hover);
+      }
+      .theme-toggle {
+         position: absolute;
+         right: 15px;
+         display: inline-flex;
+         align-items: center;
+         justify-content: center;
+         width: 36px;
+         height: 36px;
+         padding: 8px;
+         border: 1px solid rgba(255, 255, 255, 0.55);
+         border-radius: 50%;
+         background: transparent;
+         color: white;
+         cursor: pointer;
+      }
+      .theme-toggle[hidden] { display: none; }
+      .theme-toggle:hover { background: var(--nav-bg-hover); }
+      .theme-toggle:focus-visible {
+         outline: 2px solid white;
+         outline-offset: 3px;
+      }
+      .theme-toggle svg { width: 18px; height: 18px; flex-shrink: 0; }
+      .theme-toggle .theme-sun { display: none; }
+      :root[data-theme="dark"] .theme-toggle .theme-sun { display: block; }
+      :root[data-theme="dark"] .theme-toggle .theme-moon { display: none; }
+      @media (max-width: 400px) {
+         .nav-bar { padding-right: 58px; gap: 4px; }
+         .nav-bar a { padding-right: 10px; padding-left: 10px; }
       }
       /* Responsive flex layout */
       @media (min-width: 800px) {
@@ -322,6 +374,10 @@
    <div class="nav-bar">
       <a href="{{ "/" | absolute_url }}">Main Page</a>
       <a href="{{ "/blogs/blogIndex.html" | absolute_url }}">Blogs</a>
+      <button class="theme-toggle" type="button" aria-label="Switch to dark mode" title="Switch to dark mode" hidden>
+         <svg class="theme-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.9 13A9 9 0 0 1 11 3.1 9 9 0 1 0 20.9 13Z"/></svg>
+         <svg class="theme-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      </button>
    </div>
    <div class="wrapper">
       <header>

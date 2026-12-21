@@ -6,6 +6,7 @@
    <meta http-equiv="Content-Security-Policy" content="media-src 'none'; frame-src 'none';">
    <meta http-equiv="X-UA-Compatible" content="IE=edge">
    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, minimum-scale=1, user-scalable=no, viewport-fit=cover">
+   <script src="{{ "/assets/js/theme.js?v=" | append: site.github.build_revision | relative_url }}"></script>
    <link rel="preload" href="{{ '/assets/fonts/lato/lato-400.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
    <link rel="preload" href="{{ '/assets/fonts/lato/lato-700.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
    <link rel="stylesheet" href="{{ '/assets/css/fonts.css' | relative_url }}">
@@ -45,49 +46,6 @@
       });
    </script>
    <style>
-      :root {
-         color-scheme: light dark;
-         --page-bg: #ffffff;
-         --panel-bg: #ffffff;
-         --panel-bg-soft: #f7f9fc;
-         --text-main: #6f6e6e;
-         --text-strong: #222222;
-         --text-muted: #666666;
-         --text-soft: #999999;
-         --border-muted: #cccccc;
-         --separator-muted: #e5e5e5;
-         --toc-hover-bg: #f5f5f5;
-         --toc-active-bg: #eff4fa;
-         --scrollbar-track: #f1f1f1;
-         --scrollbar-thumb: #cccccc;
-         --scrollbar-thumb-hover: #999999;
-         --accent-blue: #5B9BD5;
-         --accent-blue-hover: #2f7ac0;
-         --nav-bg: var(--accent-blue);
-         --nav-bg-hover: var(--accent-blue-hover);
-      }
-      @media (prefers-color-scheme: dark) {
-         :root {
-            --page-bg: #272a30;
-            --panel-bg: #30343b;
-            --panel-bg-soft: #373c44;
-            --text-main: #d7dbe0;
-            --text-strong: #edf1f5;
-            --text-muted: #b7bdc5;
-            --text-soft: #9ea6b0;
-            --border-muted: #4a515c;
-            --separator-muted: #4b515a;
-            --toc-hover-bg: #373c44;
-            --toc-active-bg: rgba(91, 155, 213, 0.14);
-            --scrollbar-track: #30343b;
-            --scrollbar-thumb: #4a515c;
-            --scrollbar-thumb-hover: #9ea6b0;
-            --accent-blue: #2f7ac0;
-            --accent-blue-hover: #245f98;
-            --nav-bg: var(--accent-blue);
-            --nav-bg-hover: var(--accent-blue-hover);
-         }
-      }
       html { background-color: var(--page-bg); }
       .nav-bar {
          background-color: var(--nav-bg);
@@ -148,13 +106,11 @@
          background-color: var(--panel-bg-soft);
          color: var(--text-main);
       }
-      @media (prefers-color-scheme: dark) {
-         .highlight .o, .highlight .ow,
-         .highlight .k, .highlight .kc, .highlight .kd, .highlight .kn,
-         .highlight .kp, .highlight .kr, .highlight .kt,
-         .highlight .nt, .highlight .nn, .highlight .nc, .highlight .ne {
-            color: var(--text-strong);
-         }
+      .highlight .o, .highlight .ow,
+      .highlight .k, .highlight .kc, .highlight .kd, .highlight .kn,
+      .highlight .kp, .highlight .kr, .highlight .kt,
+      .highlight .nt, .highlight .nn, .highlight .nc, .highlight .ne {
+         color: var(--text-strong);
       }
       blockquote {
          border-left-color: var(--border-muted);
@@ -398,12 +354,14 @@
          }
       }
    </style>
+   <link rel="stylesheet" href="{{ "/assets/css/theme.css?v=" | append: site.github.build_revision | relative_url }}">
 </head>
 
 <body>
    <div class="nav-bar">
       <a href="{{ "/" | absolute_url }}">Main Page</a>
       <a href="{{ "/blogs/blogIndex.html" | absolute_url }}">Blogs</a>
+      {% include theme-toggle.html %}
       <button class="toc-menu-btn" id="tocMenuBtn" title="Table of Contents">☰ <span class="toc-menu-text">Contents</span></button>
    </div>
    <div class="wrapper">

@@ -40,29 +40,6 @@
          --nav-bg: var(--accent-blue);
          --nav-bg-hover: var(--accent-blue-hover);
       }
-      @media (prefers-color-scheme: dark) {
-         :root:not([data-theme]) {
-            color-scheme: dark;
-            --page-bg: #272a30;
-            --panel-bg: #30343b;
-            --panel-bg-soft: #373c44;
-            --text-main: #d7dbe0;
-            --text-strong: #edf1f5;
-            --text-muted: #b7bdc5;
-            --text-soft: #9ea6b0;
-            --border-muted: #4a515c;
-            --separator-muted: #4b515a;
-            --toc-hover-bg: #373c44;
-            --toc-active-bg: rgba(91, 155, 213, 0.14);
-            --scrollbar-track: #30343b;
-            --scrollbar-thumb: #4a515c;
-            --scrollbar-thumb-hover: #9ea6b0;
-            --accent-blue: #2f7ac0;
-            --accent-blue-hover: #245f98;
-            --nav-bg: var(--accent-blue);
-            --nav-bg-hover: var(--accent-blue-hover);
-         }
-      }
       .theme-toggle {
          position: absolute;
          right: 8px;

@@ -1,6 +1,5 @@
 (function () {
   var root = document.documentElement;
-  var systemTheme = window.matchMedia('(prefers-color-scheme: dark)');
   var preference;
   var button;
 
@@ -15,7 +14,7 @@
   readPreference();
 
   function applyTheme() {
-    var theme = preference || (systemTheme.matches ? 'dark' : 'light');
+    var theme = preference || 'light';
     root.setAttribute('data-theme', theme);
     if (button) {
       var label = theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode';
@@ -26,7 +25,6 @@
 
   // Set the theme before the page paints to avoid a flash of the wrong colors.
   applyTheme();
-  systemTheme.addEventListener('change', applyTheme);
   window.addEventListener('storage', function (event) {
     if (event.key === 'theme' || event.key === null) {
       readPreference();
